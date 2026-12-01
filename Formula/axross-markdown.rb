@@ -45,8 +45,8 @@ class AxrossMarkdown < Formula
     # Qt bindings and Pillow come from their own Homebrew formulae.
     site_packages = Language::Python.site_packages("python3.15")
     %w[pyqt pillow cffi pycparser].each do |name|
-      (libexec/site_packages/"homebrew-#{name}.pth").write \
-        "#{Formula[name].opt_prefix/site_packages}\n"
+      formula_site_packages = formula_opt_prefix(name)/site_packages
+      (libexec/site_packages/"homebrew-#{name}.pth").write "#{formula_site_packages}\n"
     end
   end
 

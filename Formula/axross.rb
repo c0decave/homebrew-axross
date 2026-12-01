@@ -14,11 +14,11 @@ class Axross < Formula
     strategy :github_latest
   end
 
-  depends_on "libsodium" # PyNaCl, instead of its bundled copy
   depends_on "pkgconf" => :build
   depends_on "rust" => :build # bcrypt
   depends_on "cffi"
   depends_on "cryptography"
+  depends_on "libsodium" # PyNaCl, instead of its bundled copy
   depends_on "pillow"
   depends_on "pycparser"
   depends_on "pyqt"
@@ -26,6 +26,16 @@ class Axross < Formula
 
   on_linux do
     depends_on "libxcb"
+
+    resource "jeepney" do
+      url "https://files.pythonhosted.org/packages/7b/6f/357efd7602486741aa73ffc0617fb310a29b588ed0fd69c2399acbb85b0c/jeepney-0.9.0.tar.gz"
+      sha256 "cf0e9e845622b81e4a28df94c40345400256ec608d0e55bb8a3feaa9163f5732"
+    end
+
+    resource "secretstorage" do
+      url "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz"
+      sha256 "f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be"
+    end
   end
 
   resource "bcrypt" do
@@ -88,17 +98,6 @@ class Axross < Formula
     sha256 "9ddf7c82fda3ae8e24decda1338ede66e1c99883db93711d8fb941eaa2d8c282"
   end
 
-  on_linux do
-    resource "jeepney" do
-      url "https://files.pythonhosted.org/packages/7b/6f/357efd7602486741aa73ffc0617fb310a29b588ed0fd69c2399acbb85b0c/jeepney-0.9.0.tar.gz"
-      sha256 "cf0e9e845622b81e4a28df94c40345400256ec608d0e55bb8a3feaa9163f5732"
-    end
-
-    resource "secretstorage" do
-      url "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz"
-      sha256 "f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be"
-    end
-  end
 
   def install
     ENV["SODIUM_INSTALL"] = "system"
@@ -110,8 +109,8 @@ class Axross < Formula
     # private virtualenv sees them through .pth files.
     site_packages = Language::Python.site_packages("python3.15")
     %w[pyqt pillow cryptography cffi pycparser].each do |name|
-      (libexec/site_packages/"homebrew-#{name}.pth").write \
-        "#{Formula[name].opt_prefix/site_packages}\n"
+      formula_site_packages = formula_opt_prefix(name)/site_packages
+      (libexec/site_packages/"homebrew-#{name}.pth").write "#{formula_site_packages}\n"
     end
   end
 

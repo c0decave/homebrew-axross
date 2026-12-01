@@ -13,8 +13,8 @@ class AxrossDisplayforge < Formula
 
   # Talks to X11 (RandR), wlroots, KDE Plasma and GNOME and reads /sys, /proc:
   # there is nothing to do on macOS.
-  depends_on :linux
   depends_on "rust" => :build # MSRV 1.88
+  depends_on :linux
 
   # Only the command line program. The Qt GUI (crate displayforge-gui) needs a
   # matching Qt build and is left out on purpose.
