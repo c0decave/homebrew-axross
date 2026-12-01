@@ -98,7 +98,6 @@ class Axross < Formula
     sha256 "9ddf7c82fda3ae8e24decda1338ede66e1c99883db93711d8fb941eaa2d8c282"
   end
 
-
   def install
     ENV["SODIUM_INSTALL"] = "system"
     venv = virtualenv_create(libexec, "python3.15")
