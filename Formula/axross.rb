@@ -5,8 +5,8 @@ class Axross < Formula
   homepage "https://github.com/c0decave/axross"
   # PyPI only has older releases (checked 2026-11-30: 0.15.183); the release
   # asset is the same sdist the next PyPI upload will contain.
-  url "https://github.com/c0decave/axross/releases/download/v0.15.185/axross-0.15.185.tar.gz"
-  sha256 "e4d7c63b3205cbfbedee0a1e08f6cc968cd963c1535736f76f20c305c25dc65d"
+  url "https://github.com/c0decave/axross/releases/download/v0.15.186/axross-0.15.186.tar.gz"
+  sha256 "694caf579d0a5da7eb08751a678fe5e1f7ff77cd04871448b094d8bc32f3d9ca"
   license "Apache-2.0"
 
   livecheck do
@@ -115,9 +115,6 @@ class Axross < Formula
 
   def caveats
     <<~EOS
-      The Qt bindings come from Homebrew's `pyqt` (PyQt6 6.12), which is newer
-      than the `PyQt6<6.12` cap in axross's metadata. The cap only guards QtPdf,
-      which axross imports optionally (the PDF viewer is off without it).
       Optional protocol extras (S3, SMB, WebDAV, ...) are not installed; add them with
         #{opt_libexec}/bin/python -m pip install boto3 smbprotocol ...
     EOS
