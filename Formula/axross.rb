@@ -3,10 +3,10 @@ class Axross < Formula
 
   desc "Multi-protocol file manager (SFTP, SMB, S3, WebDAV, ADB and more)"
   homepage "https://github.com/c0decave/axross"
-  # PyPI only has older releases (checked 2026-11-30: 0.15.183); the release
-  # asset is the same sdist the next PyPI upload will contain.
-  url "https://github.com/c0decave/axross/releases/download/v0.15.186/axross-0.15.186.tar.gz"
-  sha256 "694caf579d0a5da7eb08751a678fe5e1f7ff77cd04871448b094d8bc32f3d9ca"
+  # The release asset; PyPI has the same sdist (checked 2026-12-04: 0.15.187,
+  # same sha256).
+  url "https://github.com/c0decave/axross/releases/download/v0.15.187/axross-0.15.187.tar.gz"
+  sha256 "18ab96aa3609a958a0ec87cd42ece6fad24f0a737b5992a47f80b66fd4001405"
   license "Apache-2.0"
 
   livecheck do
