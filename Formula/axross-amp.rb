@@ -1,8 +1,8 @@
 class AxrossAmp < Formula
   desc "Music player with gapless playback, equalizer, visualizations and internet radio"
   homepage "https://github.com/c0decave/axross-amp"
-  url "https://github.com/c0decave/axross-amp/archive/refs/tags/v0.17.1.tar.gz"
-  sha256 "324a264beea0b3b454ee727bd6ce96e778dc3d2f0f1a0293396c0ef6a5a83c83"
+  url "https://github.com/c0decave/axross-amp/archive/refs/tags/v0.17.4.tar.gz"
+  sha256 "be0817f81807cfcf419b1604fb6ca8e83667eacb8c6516dd8b0cd402501c473c"
   license "Apache-2.0"
   head "https://github.com/c0decave/axross-amp.git", branch: "main"
 
