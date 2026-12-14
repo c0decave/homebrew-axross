@@ -32,7 +32,7 @@ class AxrossAmp < Formula
   def install
     # The distribution build of upstream's PACKAGING.md: no update check (brew
     # upgrades it) and Homebrew's libopus; https keeps the built-in roots.
-    ENV["OPUS_LIB_DIR"] = Formula["opus"].opt_lib
+    ENV["OPUS_LIB_DIR"] = formula_opt_lib("opus")
     system "cargo", "install", "--no-default-features", "--features", "webpki-roots", *std_cargo_args
   end
 
