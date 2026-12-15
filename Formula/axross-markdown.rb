@@ -3,8 +3,8 @@ class AxrossMarkdown < Formula
 
   desc "GitHub-flavoured Markdown viewer with outline, footnotes and highlighted code"
   homepage "https://github.com/c0decave/axross-markdown"
-  url "https://github.com/c0decave/axross-markdown/releases/download/v0.17.5/axross_markdown-0.17.5.tar.gz"
-  sha256 "dcbbce8d60178855229f4f41dc99abe0b2e6f5c5657f0056bda41363aa5a3f80"
+  url "https://github.com/c0decave/axross-markdown/releases/download/v0.17.6/axross_markdown-0.17.6.tar.gz"
+  sha256 "6dee61e85cc72ef753e3485accee304972a489e7cef4007aa7d10c6f168821f3"
   license "Apache-2.0"
 
   livecheck do
@@ -48,13 +48,6 @@ class AxrossMarkdown < Formula
       formula_site_packages = formula_opt_prefix(name)/site_packages
       (libexec/site_packages/"homebrew-#{name}.pth").write "#{formula_site_packages}\n"
     end
-  end
-
-  def caveats
-    <<~EOS
-      The Qt bindings come from Homebrew's `pyqt` (PyQt6 6.12), newer than the
-      `PyQt6<6.12` cap in the package metadata (the cap is not enforced here).
-    EOS
   end
 
   test do
